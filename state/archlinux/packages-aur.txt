@@ -29,7 +29,7 @@ railwayapp-cli
 slack-desktop
 ttf-apple-emoji
 ttf-geist-mono
-vesktop
+vesktop-bin
 visual-studio-code-bin
 walker
 yay
