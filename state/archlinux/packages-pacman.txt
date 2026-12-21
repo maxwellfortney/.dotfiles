@@ -24,6 +24,7 @@ fastfetch
 fish
 git
 github-cli
+google-cloud-cli
 grim
 gst-plugin-gtk
 gst-plugin-pipewire
