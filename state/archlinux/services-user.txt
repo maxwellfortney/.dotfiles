@@ -1,4 +1,6 @@
 elephant.service
+glimmer.service
 hyprpaper.service
+t3code.service
 wireplumber.service
 xdg-user-dirs.service
