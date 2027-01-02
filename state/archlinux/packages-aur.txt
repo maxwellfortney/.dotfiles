@@ -4,7 +4,6 @@ apple-fonts
 asdf-vm
 bambustudio-nvidia-bin
 brave-bin
-bruno
 claude-code
 claude-desktop
 cursor-bin
@@ -18,6 +17,7 @@ figma-linux-bin
 google-chrome
 lmstudio-bin
 mongodb-compass-bin
+mt7927-bt-firmware
 mullvad-vpn-bin
 openai-codex-bin
 opencode-bin
