@@ -30,8 +30,6 @@ else
     -- Port names differ on the AMD card, so use these settings on whichever port is used
     hl.monitor({ output = "", mode = "3840x2160@240", position = "0x0", scale = 1.0666667 })
 end
--- Fake EDID monitor for sunshine
-if isNvidia then hl.monitor({ output = "DP-1", disabled = true }) end
 
 hl.config({
     xwayland = {
