@@ -89,7 +89,7 @@ sync_state() {
     
     # Commit changes
     log_stdout "Committing changes..."
-    if git commit -m "$commit_msg" >> "$LOG_FILE" 2>&1; then
+    if git commit -m "$commit_msg" -- state/ >> "$LOG_FILE" 2>&1; then
         log_stdout "Committed: $commit_msg"
     else
         log_stdout "ERROR: Failed to commit changes"

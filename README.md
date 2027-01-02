@@ -38,6 +38,7 @@ cd ~/.dotfiles
 
 | Package | Description |
 |---------|-------------|
+| `agents` | Rules and skills for Claude and Codex |
 | `bash` | Bash shell configuration |
 | `bin` | Custom scripts (`change-theme`) |
 | `desktop-entries` | Application `.desktop` files |
