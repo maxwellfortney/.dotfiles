@@ -1,5 +1,5 @@
 elephant.service
 hyprpaper.service
-t3code.service
+mic-pause-media.service
 wireplumber.service
 xdg-user-dirs.service

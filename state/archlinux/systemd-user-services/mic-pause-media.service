@@ -1,0 +1,11 @@
+[Unit]
+Description=Pause media while the microphone is in use, then resume it
+After=pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.local/bin/mic-pause-media
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
