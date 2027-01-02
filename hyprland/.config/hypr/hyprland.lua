@@ -29,10 +29,7 @@ if isNvidia then
 else
     -- Port names differ on the AMD card, so use these settings on whichever port is used
     hl.monitor({ output = "", mode = "3840x2160@240", position = "0x0", scale = 1.0666667 })
-    hl.monitor({ output = "HEADLESS-1", mode = "1920x1080@60", position = "3600x0", scale = 1 })
 end
--- Headless monitor for sunshine
-hl.monitor({ output = "HEADLESS-2", disabled = true })
 -- Fake EDID monitor for sunshine
 if isNvidia then hl.monitor({ output = "DP-1", disabled = true }) end
 
@@ -114,9 +111,6 @@ hl.on("hyprland.start", function()
     -- GTK4/libadwaita and Electron apps read this via xdg-desktop-portal
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'")
-    -- Sunshine's headless output, then sunshine itself
-    hl.exec_cmd("hyprctl output create headless")
-    hl.exec_cmd("sunshine")
 end)
 
 -----------------------
@@ -348,7 +342,6 @@ hl.bind(key("R"), hl.dsp.exec_cmd("pkill waybar; waybar"))
 hl.bind(key("period"), hl.dsp.exec_cmd(emojiPicker))
 hl.bind(key("V"),      hl.dsp.exec_cmd(clipboardHistory))
 hl.bind(shiftKey("S"), hl.dsp.exec_cmd(screenshot))
-hl.bind(shiftKey("M"), hl.dsp.exec_cmd("toggle-monitor"))
 
 ----------------------
 ---- WINDOW RULES ----
