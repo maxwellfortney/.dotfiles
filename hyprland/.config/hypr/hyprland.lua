@@ -18,12 +18,23 @@ local colors = {
 ---- MONITORS ----
 ------------------
 
+-- Which card is in the top slot? (0x10de = NVIDIA)
+local gpuFile  = io.open("/sys/bus/pci/devices/0000:01:00.0/vendor")
+local isNvidia = gpuFile ~= nil and gpuFile:read("*l") == "0x10de"
+if gpuFile then gpuFile:close() end
+
 -- Real monitors
-hl.monitor({ output = "HDMI-A-2", mode = "3840x2160@240", position = "0x0", scale = 1.0666667 })
+if isNvidia then
+    hl.monitor({ output = "HDMI-A-2", mode = "3840x2160@240", position = "0x0", scale = 1.0666667 })
+else
+    -- Port names differ on the AMD card, so use these settings on whichever port is used
+    hl.monitor({ output = "", mode = "3840x2160@240", position = "0x0", scale = 1.0666667 })
+    hl.monitor({ output = "HEADLESS-1", mode = "1920x1080@60", position = "3600x0", scale = 1 })
+end
 -- Headless monitor for sunshine
 hl.monitor({ output = "HEADLESS-2", disabled = true })
 -- Fake EDID monitor for sunshine
-hl.monitor({ output = "DP-1", disabled = true })
+if isNvidia then hl.monitor({ output = "DP-1", disabled = true }) end
 
 hl.config({
     xwayland = {
@@ -84,10 +95,12 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("SDL_VIDEODRIVER", "wayland")
 
 -- NVIDIA
-hl.env("GBM_BACKEND", "nvidia-drm")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("NVD_BACKEND", "direct")
+if isNvidia then
+    hl.env("GBM_BACKEND", "nvidia-drm")
+    hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+    hl.env("LIBVA_DRIVER_NAME", "nvidia")
+    hl.env("NVD_BACKEND", "direct")
+end
 
 -------------------
 ---- AUTOSTART ----
